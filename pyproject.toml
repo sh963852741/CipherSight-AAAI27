@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ciphersight"
+version = "1.0.0"
+description = "Page-level classification from TLS record metadata with optional privileged training"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = [
+    "numpy>=1.24",
+    "pyarrow>=17",
+    "PyYAML>=6",
+    "torch>=2.4",
+]
+
+[project.scripts]
+ciphersight = "ciphersight.cli:main"
+
+[tool.setuptools]
+packages = [
+    "ciphersight", "ciphersight.data", "ciphersight.models", "ciphersight.losses",
+    "ciphersight.train", "ciphersight.presets", "dataset_builder",
+]
+package-dir = {"" = "src", "ciphersight.presets" = "configs", "dataset_builder" = "dataset_builder"}
+
+[tool.setuptools.package-data]
+"ciphersight.presets" = ["*.yaml"]
